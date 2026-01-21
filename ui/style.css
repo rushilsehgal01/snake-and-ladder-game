@@ -1,0 +1,469 @@
+/* ================================================
+   Snake and Ladder Game - CSS Styles
+   Clean, simple, no frameworks
+   ================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+/* ================================================
+   Header Section
+   ================================================ */
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* ================================================
+   Main Content
+   ================================================ */
+
+main {
+    padding: 40px;
+}
+
+.game-info {
+    margin-bottom: 40px;
+}
+
+.current-player {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.current-player h2 {
+    color: #333;
+    font-size: 1.8em;
+}
+
+/* ================================================
+   Board Layout
+   ================================================ */
+
+.board-layout {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.board {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+.board-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 10px;
+    border: 3px solid #667eea;
+}
+
+.board-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.board-cell:hover {
+    background: #f9f9f9;
+    border-color: #667eea;
+}
+
+/* Cell with snake */
+.board-cell.has-snake {
+    background: #ffe0e0;
+}
+
+.board-cell.has-snake::after {
+    content: '🐍';
+    position: absolute;
+    font-size: 1.5em;
+}
+
+/* Cell with ladder */
+.board-cell.has-ladder {
+    background: #e0f4e0;
+}
+
+.board-cell.has-ladder::after {
+    content: '🪜';
+    position: absolute;
+    font-size: 1.5em;
+}
+
+/* Player positions */
+.board-cell.player1-here {
+    background: #bbe6ff;
+    border: 2px solid #0066ff;
+    font-size: 1.1em;
+}
+
+.board-cell.player1-here::before {
+    content: 'P1';
+    color: #0066ff;
+    font-weight: bold;
+}
+
+.board-cell.player2-here {
+    background: #ffe0b3;
+    border: 2px solid #ff6600;
+    font-size: 1.1em;
+}
+
+.board-cell.player2-here::before {
+    content: 'P2';
+    color: #ff6600;
+    font-weight: bold;
+}
+
+/* Winning cell */
+.board-cell.winning {
+    background: #00ff00;
+    border: 3px solid #00aa00;
+    animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ================================================
+   Info Panel
+   ================================================ */
+
+.info-panel {
+    flex: 1;
+    min-width: 250px;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+}
+
+.player-info {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.player-box {
+    flex: 1;
+    padding: 15px;
+    border-radius: 8px;
+    color: white;
+}
+
+.player-box h3 {
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.player-box p {
+    font-size: 1em;
+    margin-bottom: 5px;
+}
+
+.player-box.player1 {
+    background: linear-gradient(135deg, #667eea 0%, #5566d2 100%);
+}
+
+.player-box.player2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* ================================================
+   Dice Section
+   ================================================ */
+
+.dice-section {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.dice-display {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+}
+
+.dice-display p {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.dice-value {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #667eea;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.roll-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.roll-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.roll-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ================================================
+   Messages
+   ================================================ */
+
+.messages {
+    margin: 25px 0;
+}
+
+.messages h4 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.message-box {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    font-size: 1em;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* ================================================
+   Reset Button
+   ================================================ */
+
+.reset-button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1em;
+    font-weight: bold;
+    background: #f5576c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reset-button:hover {
+    background: #d63447;
+    transform: translateY(-2px);
+}
+
+/* ================================================
+   Legend
+   ================================================ */
+
+.legend {
+    background: #f9f9f9;
+    padding: 20px 40px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.legend h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1em;
+    color: #333;
+}
+
+.legend-snake, .legend-ladder, .legend-p1, .legend-p2 {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.legend-snake {
+    background: #ffe0e0;
+    color: #ff0000;
+}
+
+.legend-ladder {
+    background: #e0f4e0;
+    color: #00aa00;
+}
+
+.legend-p1 {
+    background: #bbe6ff;
+    color: #0066ff;
+}
+
+.legend-p2 {
+    background: #ffe0b3;
+    color: #ff6600;
+}
+
+/* ================================================
+   Footer
+   ================================================ */
+
+footer {
+    background: #f5f5f5;
+    padding: 20px 40px;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+}
+
+footer h4 {
+    color: #333;
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #666;
+    font-size: 0.9em;
+    line-height: 1.6;
+}
+
+/* ================================================
+   Responsive Design
+   ================================================ */
+
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        border-radius: 10px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .board-layout {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .board-grid {
+        max-width: 100%;
+    }
+
+    .player-info {
+        flex-direction: column;
+    }
+
+    .legend-items {
+        gap: 10px;
+    }
+
+    .legend-item {
+        flex: 1;
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 500px) {
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    .current-player h2 {
+        font-size: 1.3em;
+    }
+
+    .board-grid {
+        gap: 3px;
+    }
+
+    .board-cell {
+        font-size: 0.7em;
+    }
+
+    .dice-value {
+        font-size: 2em;
+    }
+}
